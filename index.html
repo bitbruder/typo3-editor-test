@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TYPO3 v13 Backend Editor Quiz - TCCE Exam Preparation</title>
-    <meta name="description" content="Interactive TYPO3 v13 Backend Editor Quiz for TCCE exam preparation. Test your knowledge with 10 random questions covering foundational concepts, content management, SEO, and advanced topics.">
-    <meta name="keywords" content="TYPO3, TCCE, exam, quiz, backend, editor, content management, CMS">
-    <meta name="author" content="TYPO3 Quiz App">
-    <meta property="og:title" content="TYPO3 v13 Backend Editor Quiz">
-    <meta property="og:description" content="Interactive quiz for TYPO3 backend editor certification preparation">
+    <title>TYPO3 v13 Backend Editor Quiz - TCCE Exam Preparation (Unofficial Fan Project)</title>
+    <meta name="description" content="Unofficial interactive TYPO3 v13 Backend Editor Quiz for TCCE exam preparation. Fan-made educational tool not endorsed by TYPO3 Association. Test your knowledge with 10 random questions covering foundational concepts, content management, SEO, and advanced topics.">
+    <meta name="keywords" content="TYPO3, TCCE, exam, quiz, backend, editor, content management, CMS, unofficial, fan project">
+    <meta name="author" content="Unofficial TYPO3 Quiz Fan Project">
+    <meta property="og:title" content="TYPO3 v13 Backend Editor Quiz (Unofficial Fan Project)">
+    <meta property="og:description" content="Unofficial interactive quiz for TYPO3 backend editor certification preparation - fan-made educational tool">
     <meta property="og:type" content="website">
     <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>">
     <style>
@@ -39,6 +39,25 @@
             color: white;
             padding: 30px;
             text-align: center;
+        }
+
+        .disclaimer {
+            background: #f39c12;
+            color: white;
+            padding: 10px 20px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: bold;
+            border-bottom: 2px solid #e67e22;
+        }
+
+        .disclaimer-footer {
+            background: #34495e;
+            color: #bdc3c7;
+            padding: 15px 20px;
+            text-align: center;
+            font-size: 12px;
+            line-height: 1.4;
         }
 
         .header h1 {
@@ -328,9 +347,13 @@
 </head>
 <body>
     <div class="container">
+        <div class="disclaimer">
+            ⚠️ UNOFFICIAL FAN PROJECT - This quiz is not approved or endorsed by the TYPO3 Association
+        </div>
         <div class="header">
             <h1>TYPO3 v13 Backend Editor Quiz</h1>
             <p>TCCE Exam Preparation - Test Your Knowledge of TYPO3 Backend Features</p>
+            <small style="display: block; margin-top: 10px; opacity: 0.8;">Unofficial fan-made quiz for learning purposes only</small>
         </div>
 
         <div class="progress-container">
@@ -345,6 +368,9 @@
         <div id="startScreen" class="start-screen">
             <h2>Ready to test your TYPO3 Knowledge?</h2>
             <p>Take a quick quiz of 10 random questions to sharpen your skills. A great way to prepare for the TCCE exam, one step at a time!</p>
+            <div style="background: #fff3cd; border: 1px solid #f39c12; border-radius: 6px; padding: 15px; margin: 20px 0; font-size: 14px; color: #856404;">
+                <strong>📝 Important Notice:</strong> This is an unofficial fan project created for educational purposes. Not endorsed by TYPO3 Association.
+            </div>
             <button class="btn btn-primary" onclick="startQuiz()">Start 10 Question Quiz</button>
         </div>
 
@@ -365,6 +391,9 @@
         <!-- Results Screen -->
         <div id="resultsScreen" class="results-screen hidden">
             <h2>Quiz Complete!</h2>
+            <div style="background: #e8f4fd; border: 1px solid #2196f3; border-radius: 6px; padding: 12px; margin: 15px 0; font-size: 13px; color: #1565c0;">
+                <strong>ℹ️ Reminder:</strong> Unofficial educational tool - not affiliated with TYPO3 Association
+            </div>
             <div class="quiz-stats">
                 <div class="stat-card">
                     <span class="stat-number" id="finalScore">0</span>
@@ -386,6 +415,11 @@
             <div id="scoreMessage"></div>
             <button class="btn btn-primary" onclick="restartQuiz()">Retake Quiz</button>
             <button class="btn btn-secondary" onclick="reviewAnswers()">Review Answers</button>
+        </div>
+
+        <div class="disclaimer-footer">
+            <p><strong>⚠️ DISCLAIMER:</strong> This is an unofficial, fan-made project and is not approved, endorsed, or affiliated with the TYPO3 Association or any official TYPO3 entity.</p>
+            <p>This quiz is created for educational purposes only to help individuals prepare for TYPO3 certification exams. All TYPO3 trademarks and content belong to their respective owners.</p>
         </div>
     </div>
 

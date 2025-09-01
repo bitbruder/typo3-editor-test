@@ -1,6 +1,8 @@
 # TYPO3 v13 Backend Editor Quiz
 
-An interactive quiz application for TYPO3 Certified Content Editor (TCCE) exam preparation.
+**UNOFFICIAL FAN PROJECT** - An interactive quiz application for TYPO3 Certified Content Editor (TCCE) exam preparation.
+
+⚠️ **Disclaimer**: This is an unofficial fan project not affiliated with TYPO3 or the official certification program. All quiz questions are created by me and are not based on actual exam materials.
 
 ## 🎯 Features
 
@@ -62,3 +64,7 @@ cd typo3-editor-test
 ## 📄 License
 
 This quiz application is provided for educational purposes to help with TYPO3 certification preparation.
+
+## ⚠️ Important Notice
+
+This is an **unofficial fan project** created independently. It is not endorsed by, affiliated with, or officially connected to TYPO3 or the TYPO3 certification program. All quiz questions and content are original creations by the project author and should not be considered as representative of actual certification exam materials.
