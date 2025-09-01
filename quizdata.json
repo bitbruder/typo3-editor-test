@@ -598,5 +598,281 @@
         ],
         "correct": [0],
         "explanation": "The 'language' attribute is used to specify the language of a content element. This is important for multilingual websites, as it allows you to create different versions of a content element for each language."
+    },
+    {
+        "category": "CMS Basics",
+        "question": "What are the main differences between frontend and backend in a CMS?",
+        "options": [
+            "Frontend is for developers, backend is for users",
+            "Frontend is the public website visitors see, backend is the administration interface",
+            "Frontend stores data, backend displays it",
+            "There is no difference between frontend and backend"
+        ],
+        "correct": [1],
+        "explanation": "The frontend is the public-facing website that visitors see, while the backend is the password-protected administration area where content managers and editors work."
+    },
+    {
+        "category": "CMS Basics",
+        "question": "Which of the following are key principles of good password security? (Choose all that apply)",
+        "options": [
+            "Use easily memorable words like birthdays",
+            "Include a mix of uppercase and lowercase letters",
+            "Include numbers and special characters",
+            "Use the same password across multiple systems"
+        ],
+        "correct": [1, 2],
+        "explanation": "Strong passwords should include a mix of character types and be unique for each system. Easily guessable information and password reuse are security risks."
+    },
+    {
+        "category": "CMS Basics",
+        "question": "What is the primary purpose of backend user management in a CMS?",
+        "options": [
+            "To control who can access and modify website content",
+            "To track website visitor behavior",
+            "To optimize website performance",
+            "To manage website hosting costs"
+        ],
+        "correct": [0],
+        "explanation": "Backend user management controls access permissions, determining who can log into the administration interface and what they can do once logged in."
+    },
+    {
+        "category": "TYPO3 Handling",
+        "question": "Which of the following are standard page types available in TYPO3? (Choose all that apply)",
+        "options": [
+            "Standard",
+            "Folder",
+            "Shortcut",
+            "Database Query"
+        ],
+        "correct": [0, 1, 2],
+        "explanation": "TYPO3 provides several built-in page types including Standard (for content pages), Folder (for organization), and Shortcut (for redirects). Database Query is not a standard page type."
+    },
+    {
+        "category": "TYPO3 Handling",
+        "question": "What is the main purpose of the Dashboard in TYPO3?",
+        "options": [
+            "To edit page content directly",
+            "To provide a customizable overview and quick access to important information",
+            "To manage file uploads",
+            "To configure server settings"
+        ],
+        "correct": [1],
+        "explanation": "The Dashboard serves as a customizable start page where users can configure widgets to display relevant information like recent changes, system status, and quick links."
+    },
+    {
+        "category": "TYPO3 Handling",
+        "question": "What are data records in TYPO3?",
+        "options": [
+            "Only page content elements",
+            "Structured information stored in database tables like news, events, or products",
+            "Image files in the file system",
+            "User login credentials"
+        ],
+        "correct": [1],
+        "explanation": "Data records are structured pieces of information stored in database tables, extending beyond basic page content to include complex data types like news articles, events, products, etc."
+    },
+    {
+        "category": "Media Management",
+        "question": "What is the purpose of metadata for files in TYPO3?",
+        "options": [
+            "To reduce file size",
+            "To change file format",
+            "To provide additional information like titles, descriptions, and copyright",
+            "To encrypt files for security"
+        ],
+        "correct": [2],
+        "explanation": "Metadata provides important contextual information about files including titles, alternative text for accessibility, descriptions, and copyright information that can be used throughout the website."
+    },
+    {
+        "category": "Media Management",
+        "question": "Which of the following are important considerations for file naming conventions? (Choose all that apply)",
+        "options": [
+            "Use spaces in filenames for readability",
+            "Use descriptive names that indicate file content",
+            "Avoid special characters and spaces",
+            "Include version numbers when relevant"
+        ],
+        "correct": [1, 2, 3],
+        "explanation": "Good file naming uses descriptive names, avoids special characters and spaces (which can cause web issues), and includes version information when needed. Spaces should be avoided in web contexts."
+    },
+    {
+        "category": "Media Management",
+        "question": "What is character encoding and why is it important for web content?",
+        "options": [
+            "It determines file size compression",
+            "It defines how text characters are represented digitally, ensuring proper display",
+            "It controls image resolution",
+            "It manages file permissions"
+        ],
+        "correct": [1],
+        "explanation": "Character encoding (like UTF-8) defines how text characters are digitally represented, ensuring that special characters, accents, and international text display correctly across different systems and browsers."
+    },
+    {
+        "category": "Target Group Optimization",
+        "question": "What is web accessibility in the context of website management?",
+        "options": [
+            "Making websites load faster",
+            "Ensuring websites can be used by people with disabilities",
+            "Optimizing for mobile devices only",
+            "Reducing server costs"
+        ],
+        "correct": [1],
+        "explanation": "Web accessibility ensures that websites are usable by people with disabilities, including those who use screen readers, have mobility limitations, or other accessibility needs."
+    },
+    {
+        "category": "Target Group Optimization",
+        "question": "Which of the following are key SEO techniques for editors? (Choose all that apply)",
+        "options": [
+            "Using relevant keywords in headings and content",
+            "Writing descriptive meta descriptions",
+            "Creating clear URL structures (slugs)",
+            "Adding as many keywords as possible to every page"
+        ],
+        "correct": [0, 1, 2],
+        "explanation": "Effective SEO involves strategic keyword use, compelling meta descriptions, and clear URLs. Keyword stuffing (overusing keywords) is actually harmful to SEO."
+    },
+    {
+        "category": "Target Group Optimization",
+        "question": "What is page caching and how does it benefit website performance?",
+        "options": [
+            "It stores user login information",
+            "It saves generated page content to reduce server processing time",
+            "It backs up website data",
+            "It compresses image files"
+        ],
+        "correct": [1],
+        "explanation": "Page caching stores the generated HTML of pages so they don't need to be rebuilt from scratch for each visitor, significantly improving website loading speed and reducing server load."
+    },
+    {
+        "category": "Target Group Optimization",
+        "question": "Why are URL redirects important for website management?",
+        "options": [
+            "They increase website security",
+            "They help maintain SEO value when page locations change",
+            "They reduce hosting costs",
+            "They improve image quality"
+        ],
+        "correct": [1],
+        "explanation": "URL redirects ensure that when pages are moved or renamed, visitors and search engines are automatically directed to the new location, preserving SEO rankings and user experience."
+    },
+    {
+        "category": "Advanced Topics",
+        "question": "What is the purpose of multilingual content management in TYPO3?",
+        "options": [
+            "To automatically translate content using AI",
+            "To create separate websites for each language",
+            "To manage content in multiple languages within a single TYPO3 installation",
+            "To change the backend interface language only"
+        ],
+        "correct": [2],
+        "explanation": "TYPO3's multilingual features allow you to manage content in multiple languages within one installation, creating language variants of pages and content elements while maintaining a unified backend."
+    },
+    {
+        "category": "Advanced Topics",
+        "question": "What is translation management in the context of TYPO3?",
+        "options": [
+            "Managing automated translation services",
+            "Organizing the workflow of creating, reviewing, and publishing translated content",
+            "Converting file formats",
+            "Managing user interface translations only"
+        ],
+        "correct": [1],
+        "explanation": "Translation management involves coordinating the entire workflow of creating multilingual content, including translation assignments, review processes, and publishing translated versions."
+    },
+    {
+        "category": "Advanced Topics",
+        "question": "How do workspaces enhance content collaboration in TYPO3?",
+        "options": [
+            "They allow multiple editors to work on content changes without affecting the live site",
+            "They automatically publish content at scheduled times",
+            "They translate content into different languages",
+            "They compress content for faster loading"
+        ],
+        "correct": [0],
+        "explanation": "Workspaces create a staging environment where multiple editors can collaborate on content changes, review them, and publish them together without disrupting the live website."
+    },
+    {
+        "category": "Advanced Topics",
+        "question": "What are the benefits of using TYPO3's form creation capabilities? (Choose all that apply)",
+        "options": [
+            "Creating contact forms without programming knowledge",
+            "Collecting and managing user submissions",
+            "Integrating with email systems for notifications",
+            "Automatically generating website navigation"
+        ],
+        "correct": [0, 1, 2],
+        "explanation": "TYPO3's form features allow editors to create various types of forms, manage submissions, and set up email notifications, all without requiring programming skills. Forms don't generate navigation."
+    },
+    {
+        "category": "TYPO3 Handling",
+        "question": "What is the purpose of access control in TYPO3?",
+        "options": [
+            "To limit server bandwidth usage",
+            "To control who can view, edit, or manage specific pages and content",
+            "To optimize database performance",
+            "To manage file storage space"
+        ],
+        "correct": [1],
+        "explanation": "Access control manages permissions, determining which users or user groups can view, edit, or manage specific pages, content elements, and backend functions."
+    },
+    {
+        "category": "TYPO3 Handling",
+        "question": "How does TYPO3's extension system benefit content editors?",
+        "options": [
+            "It allows editors to write custom code",
+            "It provides additional functionality and content types beyond the core system",
+            "It automatically optimizes website performance",
+            "It manages server security updates"
+        ],
+        "correct": [1],
+        "explanation": "Extensions add new functionality to TYPO3, providing editors with additional content types, tools, and features that extend beyond the core CMS capabilities."
+    },
+    {
+        "category": "Media Management",
+        "question": "What are the advantages of using TYPO3's Rich Text Editor (RTE)? (Choose all that apply)",
+        "options": [
+            "WYSIWYG editing without HTML knowledge",
+            "Consistent styling across the website",
+            "Built-in spell checking",
+            "Automatic content translation"
+        ],
+        "correct": [0, 1, 2],
+        "explanation": "The RTE provides visual editing, ensures consistent styling through predefined formats, and includes spell checking. It doesn't provide automatic translation."
+    },
+    {
+        "category": "Target Group Optimization",
+        "question": "How does proper social media integration benefit a website?",
+        "options": [
+            "It automatically posts all website content to social media",
+            "It enables content sharing and increases website reach",
+            "It replaces the need for SEO optimization",
+            "It reduces website hosting costs"
+        ],
+        "correct": [1],
+        "explanation": "Social media integration allows visitors to easily share content, increasing website reach and engagement, but it doesn't replace SEO or automatically post content."
+    },
+    {
+        "category": "CMS Basics",
+        "question": "What is the significance of understanding browser compatibility in content management?",
+        "options": [
+            "It only affects website design",
+            "It ensures content displays correctly across different browsers and devices",
+            "It determines website hosting requirements",
+            "It controls user access permissions"
+        ],
+        "correct": [1],
+        "explanation": "Browser compatibility ensures that website content and functionality work correctly across different browsers and devices, providing a consistent user experience."
+    },
+    {
+        "category": "Advanced Topics",
+        "question": "What considerations are important for copyright and data protection in content management? (Choose all that apply)",
+        "options": [
+            "Obtaining proper licenses for images and media",
+            "Respecting user privacy and data handling regulations",
+            "Attributing content sources when required",
+            "Using any content found on the internet freely"
+        ],
+        "correct": [0, 1, 2],
+        "explanation": "Proper content management requires respecting copyright laws, following data protection regulations, and providing appropriate attribution. Not all internet content is free to use."
     }
 ]
