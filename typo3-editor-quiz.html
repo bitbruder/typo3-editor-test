@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TYPO3 v13 Backend Editor Quiz - TCCE Exam Preparation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #ff8700 0%, #f96d00 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+
+        .header {
+            background: #2c3e50;
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        .progress-container {
+            background: #ecf0f1;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .progress-bar {
+            flex: 1;
+            height: 8px;
+            background: #bdc3c7;
+            border-radius: 4px;
+            margin: 0 15px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #ff8700, #f96d00);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .quiz-content {
+            padding: 30px;
+        }
+
+        .question-card {
+            display: none;
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        .question-card.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .question-header {
+            margin-bottom: 25px;
+        }
+
+        .question-category {
+            background: #ff8700;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        .question-text {
+            font-size: 20px;
+            color: #2c3e50;
+            line-height: 1.4;
+            margin-bottom: 10px;
+        }
+
+        .answer-info {
+            font-size: 14px;
+            color: #7f8c8d;
+            margin-bottom: 25px;
+        }
+
+        .options {
+            list-style: none;
+        }
+
+        .option {
+            margin-bottom: 12px;
+        }
+
+        .option label {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 16px;
+        }
+
+        .option label:hover {
+            background: #e9ecef;
+            border-color: #ff8700;
+        }
+
+        .option input[type="checkbox"] {
+            margin-right: 12px;
+            transform: scale(1.2);
+            accent-color: #ff8700;
+        }
+
+        .option.selected label {
+            background: #e0e0e0;
+            border-color: #757575;
+        }
+
+        .option.correct label {
+            background: #d4edda;
+            border-color: #28a745;
+            color: #155724;
+        }
+
+        .option.incorrect label {
+            background: #f8d7da;
+            border-color: #dc3545;
+            color: #721c24;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #e9ecef;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: #ff8700;
+            color: white;
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            background: #e67600;
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-secondary:hover:not(:disabled) {
+            background: #545b62;
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .explanation {
+            margin-top: 20px;
+            padding: 15px;
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            border-radius: 4px;
+            display: none;
+        }
+
+        .explanation.show {
+            display: block;
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        .explanation h4 {
+            color: #1976d2;
+            margin-bottom: 8px;
+        }
+
+        .start-screen, .results-screen {
+            text-align: center;
+            padding: 40px 30px;
+        }
+
+        .start-screen h2, .results-screen h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+
+        .start-screen p, .results-screen p {
+            color: #7f8c8d;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .quiz-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .stat-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            border: 2px solid #e9ecef;
+        }
+
+        .stat-number {
+            font-size: 32px;
+            font-weight: bold;
+            color: #ff8700;
+            display: block;
+        }
+
+        .stat-label {
+            color: #6c757d;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        .score-excellent {
+            color: #28a745;
+        }
+
+        .score-good {
+            color: #ffc107;
+        }
+
+        .score-needs-improvement {
+            color: #dc3545;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px;
+                border-radius: 8px;
+            }
+
+            .header {
+                padding: 20px;
+            }
+
+            .header h1 {
+                font-size: 24px;
+            }
+
+            .quiz-content {
+                padding: 20px;
+            }
+
+            .question-text {
+                font-size: 18px;
+            }
+
+            .controls {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .quiz-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>TYPO3 v13 Backend Editor Quiz</h1>
+            <p>TCCE Exam Preparation - Test Your Knowledge of TYPO3 Backend Features</p>
+        </div>
+
+        <div class="progress-container">
+            <span id="questionCounter">Question 1 of 10</span>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <span id="scoreDisplay">Score: 0/0</span>
+        </div>
+
+        <!-- Start Screen -->
+        <div id="startScreen" class="start-screen">
+            <h2>Ready to test your TYPO3 Knowledge?</h2>
+            <p>Take a quick quiz of 10 random questions to sharpen your skills. A great way to prepare for the TCCE exam, one step at a time!</p>
+            <button class="btn btn-primary" onclick="startQuiz()">Start 10 Question Quiz</button>
+        </div>
+
+        <!-- Quiz Content -->
+        <div id="quizContainer" class="hidden">
+            <div class="quiz-content">
+                <div id="questionContainer"></div>
+                
+                <div class="controls">
+                    <button class="btn btn-secondary" id="prevBtn" onclick="previousQuestion()" disabled>Previous</button>
+                    <button class="btn btn-primary hidden" id="submitBtn" onclick="submitAnswer()">Submit</button>
+                    <button class="btn btn-primary hidden" id="nextBtn" onclick="nextQuestion()">Next Question</button>
+                    <button class="btn btn-primary hidden" id="finishBtn" onclick="finishQuiz()">Finish Quiz</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Screen -->
+        <div id="resultsScreen" class="results-screen hidden">
+            <h2>Quiz Complete!</h2>
+            <div class="quiz-stats">
+                <div class="stat-card">
+                    <span class="stat-number" id="finalScore">0</span>
+                    <div class="stat-label">Final Score</div>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" id="correctAnswers">0</span>
+                    <div class="stat-label">Correct</div>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" id="incorrectAnswers">0</span>
+                    <div class="stat-label">Incorrect</div>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" id="percentage">0%</span>
+                    <div class="stat-label">Percentage</div>
+                </div>
+            </div>
+            <div id="scoreMessage"></div>
+            <button class="btn btn-primary" onclick="restartQuiz()">Retake Quiz</button>
+            <button class="btn btn-secondary" onclick="reviewAnswers()">Review Answers</button>
+        </div>
+    </div>
+
+    <script>
+        let allQuizData = [];
+        let quizData = [];
+
+        // Fisher-Yates (aka Knuth) Shuffle
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+        }
+
+        async function fetchQuizData() {
+            try {
+                const response = await fetch('quizdata.json');
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                allQuizData = await response.json();
+                console.log('Quiz data loaded successfully!');
+            } catch (error) {
+                console.error('Error fetching quiz data:', error);
+                // Handle the error appropriately in the UI
+            }
+        }
+
+        // Quiz State
+        let currentQuestion = 0;
+        let score = 0;
+        let userAnswers = [];
+        let quizStarted = false;
+        let quizFinished = false;
+        let questionSubmitted = false;
+
+        // DOM Elements
+        const startScreen = document.getElementById('startScreen');
+        const quizContainer = document.getElementById('quizContainer');
+        const resultsScreen = document.getElementById('resultsScreen');
+        const questionContainer = document.getElementById('questionContainer');
+        const questionCounter = document.getElementById('questionCounter');
+        const progressFill = document.getElementById('progressFill');
+        const scoreDisplay = document.getElementById('scoreDisplay');
+        const prevBtn = document.getElementById('prevBtn');
+        const submitBtn = document.getElementById('submitBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const finishBtn = document.getElementById('finishBtn');
+
+        // Start Quiz
+        function startQuiz() {
+            shuffleArray(allQuizData);
+            quizData = allQuizData.slice(0, 10);
+
+            quizData.forEach(question => {
+                const correctAnswers = question.correct.map(c => question.options[c]);
+                shuffleArray(question.options);
+                question.correct = correctAnswers.map(c => question.options.indexOf(c));
+            });
+
+            currentQuestion = 0;
+            score = 0;
+            userAnswers = new Array(quizData.length).fill(undefined);
+            quizStarted = true;
+            quizFinished = false;
+            questionSubmitted = false;
+
+            startScreen.classList.add('hidden');
+            resultsScreen.classList.add('hidden');
+            quizContainer.classList.remove('hidden');
+            loadQuestion();
+        }
+
+        // Load Question
+        function loadQuestion() {
+            questionSubmitted = false;
+            const question = quizData[currentQuestion];
+
+            questionContainer.innerHTML = `
+                <div class="question-card active">
+                    <div class="question-header">
+                        <span class="question-category">${question.category}</span>
+                        <h3 class="question-text">${question.question}</h3>
+                        <p class="answer-info">(${question.correct.length} correct answer(s))</p>
+                    </div>
+                    <ul class="options">
+                        ${question.options.map((option, index) => `
+                            <li class="option" data-index="${index}">
+                                <label for="answer-${currentQuestion}-${index}">
+                                    <input id="answer-${currentQuestion}-${index}" type="checkbox" name="answer${currentQuestion}" value="${index}" ${isAnswerChecked(index)}>
+                                    ${option}
+                                </label>
+                            </li>
+                        `).join('')}
+                    </ul>
+                    <div class="explanation" id="explanation">
+                        <h4>Explanation:</h4>
+                        <p>${question.explanation}</p>
+                    </div>
+                </div>
+            `;
+
+            // Add event listeners to options
+            const options = document.querySelectorAll('.option');
+            options.forEach(option => {
+                option.addEventListener('click', selectAnswer);
+            });
+
+            updateProgress();
+            updateControls();
+        }
+
+        function isAnswerChecked(index) {
+            const currentAnswer = userAnswers[currentQuestion];
+            if (Array.isArray(currentAnswer)) {
+                return currentAnswer.includes(index) ? 'checked' : '';
+            }
+            return '';
+        }
+
+        // Select Answer
+        function selectAnswer(e) {
+            e.preventDefault();
+            if (questionSubmitted) return;
+
+            const selectedIndex = parseInt(e.currentTarget.dataset.index);
+
+            if (userAnswers[currentQuestion] === undefined) {
+                userAnswers[currentQuestion] = [];
+            }
+            const answerIndex = userAnswers[currentQuestion].indexOf(selectedIndex);
+            if (answerIndex > -1) {
+                userAnswers[currentQuestion].splice(answerIndex, 1);
+            } else {
+                userAnswers[currentQuestion].push(selectedIndex);
+            }
+
+            const checkbox = e.currentTarget.querySelector('input[type="checkbox"]');
+            checkbox.checked = !checkbox.checked;
+
+            e.currentTarget.classList.toggle('selected');
+
+            updateControls();
+        }
+
+        function submitAnswer() {
+            questionSubmitted = true;
+            showExplanation();
+            updateScore();
+            updateControls();
+        }
+
+        // Show Explanation
+        function showExplanation() {
+            const question = quizData[currentQuestion];
+            const options = document.querySelectorAll('.option');
+            const explanation = document.getElementById('explanation');
+
+            options.forEach((option, index) => {
+                option.classList.remove('selected');
+                if (question.correct.includes(index)) {
+                    option.classList.add('correct');
+                } else if (userAnswers[currentQuestion] && userAnswers[currentQuestion].includes(index)) {
+                    option.classList.add('incorrect');
+                }
+            });
+
+            explanation.classList.add('show');
+        }
+
+        // Update Progress
+        function updateProgress() {
+            const progress = ((currentQuestion + 1) / quizData.length) * 100;
+            progressFill.style.width = progress + '%';
+            questionCounter.textContent = `Question ${currentQuestion + 1} of ${quizData.length}`;
+        }
+
+        // Update Score
+        function updateScore() {
+            score = userAnswers.reduce((total, answer, index) => {
+                const question = quizData[index];
+                if (answer === undefined) return total;
+
+                const sortedAnswer = [...answer].sort();
+                const sortedCorrect = [...question.correct].sort();
+                if (JSON.stringify(sortedAnswer) === JSON.stringify(sortedCorrect)) {
+                    return total + 1;
+                }
+                return total;
+            }, 0);
+
+            const answeredQuestions = userAnswers.filter(answer => answer !== undefined).length;
+            scoreDisplay.textContent = `Score: ${score}/${answeredQuestions}`;
+        }
+
+        // Update Controls
+        function updateControls() {
+            prevBtn.disabled = currentQuestion === 0;
+
+            const hasAnswer = userAnswers[currentQuestion] !== undefined && userAnswers[currentQuestion].length > 0;
+            
+            submitBtn.classList.toggle('hidden', !hasAnswer || questionSubmitted);
+            
+            const isLastQuestion = currentQuestion === quizData.length - 1;
+
+            if (questionSubmitted) {
+                if (isLastQuestion) {
+                    finishBtn.classList.remove('hidden');
+                    nextBtn.classList.add('hidden');
+                } else {
+                    nextBtn.classList.remove('hidden');
+                    finishBtn.classList.add('hidden');
+                }
+            } else {
+                nextBtn.classList.add('hidden');
+                finishBtn.classList.add('hidden');
+            }
+        }
+
+        // Previous Question
+        function previousQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                loadQuestion();
+            }
+        }
+
+        // Next Question
+        function nextQuestion() {
+            if (currentQuestion < quizData.length - 1) {
+                currentQuestion++;
+                loadQuestion();
+            }
+        }
+
+        // Finish Quiz
+        function finishQuiz() {
+            quizFinished = true;
+            quizContainer.classList.add('hidden');
+            resultsScreen.classList.remove('hidden');
+            showResults();
+        }
+
+        // Show Results
+        function showResults() {
+            const correctAnswers = score;
+            const incorrectAnswers = quizData.length - score;
+            const percentage = Math.round((score / quizData.length) * 100);
+
+            document.getElementById('finalScore').textContent = `${score}/${quizData.length}`;
+            document.getElementById('correctAnswers').textContent = correctAnswers;
+            document.getElementById('incorrectAnswers').textContent = incorrectAnswers;
+            document.getElementById('percentage').textContent = `${percentage}%`;
+
+            const scoreMessage = document.getElementById('scoreMessage');
+            let message = '';
+            let messageClass = '';
+
+            if (percentage >= 90) {
+                message = '🏆 Excellent! You\'re well-prepared for the TCCE exam!';
+                messageClass = 'score-excellent';
+            } else if (percentage >= 75) {
+                message = '👍 Good job! You have a solid understanding of TYPO3 backend features.';
+                messageClass = 'score-good';
+            } else if (percentage >= 60) {
+                message = '📚 Not bad, but you should review some topics before taking the exam.';
+                messageClass = 'score-needs-improvement';
+            } else {
+                message = '📖 You need more practice. Review the TYPO3 documentation and try again.';
+                messageClass = 'score-needs-improvement';
+            }
+
+            scoreMessage.innerHTML = `<p class="${messageClass}">${message}</p>`;
+        }
+
+        // Restart Quiz
+        function restartQuiz() {
+            startQuiz();
+        }
+
+        // Review Answers
+        function reviewAnswers() {
+            resultsScreen.classList.add('hidden');
+            quizContainer.classList.remove('hidden');
+            currentQuestion = 0;
+            loadQuestion();
+
+            // Disable answer selection in review mode
+            setTimeout(() => {
+                const options = document.querySelectorAll('.option');
+                options.forEach(option => {
+                    option.style.pointerEvents = 'none';
+                });
+            }, 100);
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            fetchQuizData();
+            // Add keyboard navigation
+            document.addEventListener('keydown', function(e) {
+                if (!quizStarted || quizFinished) return;
+
+                if (e.key === 'ArrowLeft' && !prevBtn.disabled) {
+                    previousQuestion();
+                } else if (e.key === 'ArrowRight' && !nextBtn.disabled) {
+                    nextQuestion();
+                } else if (e.key >= '1' && e.key <= '4') {
+                    const optionIndex = parseInt(e.key) - 1;
+                    const options = document.querySelectorAll('.option');
+                    if (options[optionIndex]) {
+                        options[optionIndex].click();
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
