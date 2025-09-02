@@ -361,7 +361,7 @@
             <div class="progress-bar">
                 <div class="progress-fill" id="progressFill"></div>
             </div>
-            <span id="scoreDisplay">Score: 0/0</span>
+            <button class="btn btn-secondary" id="newQuizBtn" onclick="newQuiz()" style="padding: 8px 16px; font-size: 14px;">Reset Quiz</button>
         </div>
 
         <!-- Start Screen -->
@@ -380,10 +380,15 @@
                 <div id="questionContainer"></div>
                 
                 <div class="controls">
-                    <button class="btn btn-secondary" id="prevBtn" onclick="previousQuestion()" disabled>Previous</button>
-                    <button class="btn btn-primary hidden" id="submitBtn" onclick="submitAnswer()">Submit</button>
-                    <button class="btn btn-primary hidden" id="nextBtn" onclick="nextQuestion()">Next Question</button>
-                    <button class="btn btn-primary hidden" id="finishBtn" onclick="finishQuiz()">Finish Quiz</button>
+                    <div>
+                        <button class="btn btn-secondary" id="prevBtn" onclick="previousQuestion()" disabled>Previous</button>
+                        <button class="btn btn-secondary" id="skipBtn" onclick="skipQuestion()">Skip</button>
+                    </div>
+                    <div>
+                        <button class="btn btn-primary hidden" id="submitBtn" onclick="submitAnswer()">Submit</button>
+                        <button class="btn btn-primary hidden" id="nextBtn" onclick="nextQuestion()">Next Question</button>
+                        <button class="btn btn-primary hidden" id="finishBtn" onclick="finishQuiz()">Finish Quiz</button>
+                    </div>
                 </div>
             </div>
         </div>
@@ -464,8 +469,8 @@
         const questionContainer = document.getElementById('questionContainer');
         const questionCounter = document.getElementById('questionCounter');
         const progressFill = document.getElementById('progressFill');
-        const scoreDisplay = document.getElementById('scoreDisplay');
         const prevBtn = document.getElementById('prevBtn');
+        const skipBtn = document.getElementById('skipBtn');
         const submitBtn = document.getElementById('submitBtn');
         const nextBtn = document.getElementById('nextBtn');
         const finishBtn = document.getElementById('finishBtn');
@@ -611,9 +616,6 @@
                 }
                 return total;
             }, 0);
-
-            const answeredQuestions = userAnswers.filter(answer => answer !== undefined).length;
-            scoreDisplay.textContent = `Score: ${score}/${answeredQuestions}`;
         }
 
         // Update Controls
@@ -621,6 +623,9 @@
             prevBtn.disabled = currentQuestion === 0;
 
             const hasAnswer = userAnswers[currentQuestion] !== undefined && userAnswers[currentQuestion].length > 0;
+            
+            // Show skip button when question is not submitted
+            skipBtn.classList.toggle('hidden', questionSubmitted);
             
             submitBtn.classList.toggle('hidden', !hasAnswer || questionSubmitted);
             
@@ -645,6 +650,17 @@
             if (currentQuestion > 0) {
                 currentQuestion--;
                 loadQuestion();
+            }
+        }
+
+        // Skip Question
+        function skipQuestion() {
+            if (currentQuestion < quizData.length - 1) {
+                currentQuestion++;
+                loadQuestion();
+            } else {
+                // If it's the last question, finish the quiz
+                finishQuiz();
             }
         }
 
@@ -698,6 +714,11 @@
 
         // Restart Quiz
         function restartQuiz() {
+            startQuiz();
+        }
+
+        // New Quiz - restarts quiz and resets current one
+        function newQuiz() {
             startQuiz();
         }
 
