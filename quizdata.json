@@ -874,5 +874,161 @@
         ],
         "correct": [0, 1, 2],
         "explanation": "Proper content management requires respecting copyright laws, following data protection regulations, and providing appropriate attribution. Not all internet content is free to use."
+    },
+    {
+        "category": "TYPO3 Backend Modules",
+        "question": "What should you consider when creating or editing metadata for pages and images?",
+        "options": [
+            "Check that the image metadata matches the website's color scheme",
+            "Make sure that every image has metadata in at least 2 different languages",
+            "Provide metadata such as title tags and meta descriptions",
+            "Add appropriate \"alt\"-text for images to improve accessibility"
+        ],
+        "correct": [2, 3],
+        "explanation": "Proper metadata includes title tags, meta descriptions for SEO, and alt-text for accessibility. Color scheme matching and multi-language requirements are not essential metadata considerations."
+    },
+    {
+        "category": "TYPO3 Backend Modules", 
+        "question": "What can you set in the TYPO3 Link Browser?",
+        "options": [
+            "Link expiration and automatic removal dates",
+            "Email subject and body text",
+            "ARIA accessibility roles for screen reader optimization",
+            "Link canonicalization rules to mark duplicate content"
+        ],
+        "correct": [1],
+        "explanation": "The TYPO3 Link Browser allows you to set email subject and body text when creating email links. Starting with TYPO3 12.3, editors can pre-fill email fields including subject, CC, BCC, and body content."
+    },
+    {
+        "category": "TYPO3 Backend Modules",
+        "question": "Which functions are part of the context bar above the content area in the Web → Page backend module?",
+        "options": [
+            "Show all content elements",
+            "Share with user",
+            "Create a bookmark",
+            "Edit page properties"
+        ],
+        "correct": [0, 3],
+        "explanation": "The context bar in the Web → Page module provides functions like showing all content elements and editing page properties. Bookmarks are created via the star symbol, and sharing functions are separate features."
+    },
+    {
+        "category": "TYPO3 Advanced Features",
+        "question": "What are workspaces in TYPO3?",
+        "options": [
+            "Workspaces are used to manage TYPO3 backend user passwords",
+            "Workspaces enable multiple editors to collaborate on changes without affecting the live website",
+            "Editors can submit changes in a workspace for review and approval",
+            "Workspaces are used to back up page contents"
+        ],
+        "correct": [1, 2],
+        "explanation": "Workspaces provide collaboration features allowing multiple editors to work safely on content changes and submit them through structured review and approval processes before publishing to the live site."
+    },
+    {
+        "category": "TYPO3 Backend Modules",
+        "question": "Which functions does the File → Filelist backend module provide?",
+        "options": [
+            "Set file access permissions based on frontend user groups",
+            "Access to the version history of a file", 
+            "Access to the file properties such as size and file type",
+            "Compress files to free up disk space"
+        ],
+        "correct": [2],
+        "explanation": "The Filelist module provides access to file properties like size and file type. While it tracks metadata changes, it doesn't maintain full version history of file replacements, and file compression is not a standard feature."
+    },
+    {
+        "category": "TYPO3 Content Management",
+        "question": "What factors should be taken into account when uploading images of individuals?",
+        "options": [
+            "Consider GDPR compliance and data protection requirements",
+            "Make sure the images use the PNG image format",
+            "Make sure that all faces are positioned in the center of the image",
+            "Ensure people shown in the photos gave their consent for publishing"
+        ],
+        "correct": [0, 3],
+        "explanation": "When uploading images of individuals, you must consider GDPR compliance and ensure consent was obtained from people shown in photos. Image format and positioning are technical/aesthetic considerations, not legal requirements."
+    },
+    {
+        "category": "TYPO3 User Management",
+        "question": "Which statements about passwords in TYPO3 are correct?",
+        "options": [
+            "Passwords are synchronized across multiple TYPO3 installations in multisite setups",
+            "The password reset functionality is always available in the backend login screen", 
+            "Password policies of backend user passwords can enforce a minimum password length",
+            "Editors can change their own backend password at any time"
+        ],
+        "correct": [2, 3],
+        "explanation": "TYPO3 supports password policies including minimum length requirements, and editors can typically change their own passwords. Password reset availability and synchronization depend on specific configurations."
+    },
+    {
+        "category": "TYPO3 Backend Modules",
+        "question": "Which statement about the \"Recycler\" backend module and restoring content elements is correct?",
+        "options": [
+            "The Recycler backend module can be searched for deleted elements",
+            "You can filter deleted records by their deletion date and the user who deleted them",
+            "Deleted elements are moved to the system's recycle bin to allow for future recovery",
+            "Content elements older than 90 days cannot be restored from the Recycler"
+        ],
+        "correct": [0],
+        "explanation": "The Recycler module can be searched for deleted elements, providing a way to find and restore accidentally deleted content. The 90-day limitation and specific filtering capabilities depend on system configuration."
+    },
+    {
+        "category": "TYPO3 Backend Navigation", 
+        "question": "Which statement regarding the search for files in the backend is correct?",
+        "options": [
+            "The advanced search allows for filtering by file color palette",
+            "The advanced search filters allow for searching by file extension", 
+            "Files can be searched by the name of the content creator",
+            "The advanced search filters allow for searching by the editor who last accessed or modified the file"
+        ],
+        "correct": [1],
+        "explanation": "TYPO3's file search functionality includes filtering by file extension, which is a standard and practical search feature for managing different types of files in the backend."
+    },
+    {
+        "category": "TYPO3 User Management",
+        "question": "Which statements about the logout of the TYPO3 backend are correct?",
+        "options": [
+            "Users have to wait for the session to expire as a manual logout is not supported",
+            "The Help backend module features an option to log out", 
+            "A logout automatically logs out the user from all other browsers",
+            "After a logout, the user can't access any backend modules"
+        ],
+        "correct": [3],
+        "explanation": "After logout, users cannot access backend modules as expected. Manual logout is supported in TYPO3, and logout doesn't affect other browser sessions automatically."
+    },
+    {
+        "category": "TYPO3 SEO",
+        "question": "Which meta robots can you set in the TYPO3 backend?",
+        "options": [
+            "Index this page",
+            "Follow this page", 
+            "Archive this page",
+            "Cache this page"
+        ],
+        "correct": [0, 1],
+        "explanation": "TYPO3 allows setting standard meta robots directives like 'index' and 'follow' to control how search engines crawl and index pages. 'Archive' and 'cache' are not standard meta robots directives."
+    },
+    {
+        "category": "TYPO3 Content Management",
+        "question": "Which statements about content elements are correct?",
+        "options": [
+            "Content elements automatically inherit the creation date as their publication date",
+            "You can use drag and drop to change the sort order of content elements on a page",
+            "Content elements support multilingual content with translation workflows",
+            "Manual approval by a workspace manager is required to publish any content elements to \"live\""
+        ],
+        "correct": [1, 2],
+        "explanation": "TYPO3 supports drag-and-drop reordering of content elements and provides multilingual content management with translation workflows. Workspace approval is optional and depends on configuration."
+    },
+    {
+        "category": "TYPO3 Backend Modules",
+        "question": "Which functionalities are available in the Web → List backend module?",
+        "options": [
+            "Filter by content element type",
+            "Manage file references", 
+            "Create new content elements",
+            "Create new records"
+        ],
+        "correct": [2, 3],
+        "explanation": "The Web → List module allows creating new content elements and various types of records. It's primarily focused on record management rather than filtering by content type or managing file references."
     }
 ]
