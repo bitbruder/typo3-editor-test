@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TYPO3 v13 Backend Editor Quiz - TCCE Exam Preparation (Unofficial Fan Project)</title>
-    <meta name="description" content="Unofficial interactive TYPO3 v13 Backend Editor Quiz for TCCE exam preparation. Fan-made educational tool not endorsed by TYPO3 Association. Test your knowledge with 10 random questions covering foundational concepts, content management, SEO, and advanced topics.">
+    <meta name="description" content="Unofficial interactive TYPO3 v13 Backend Editor Quiz for TCCE exam preparation. Fan-made educational tool not endorsed by TYPO3 Association. Test your knowledge with 50 random questions covering foundational concepts, content management, SEO, and advanced topics.">
     <meta name="keywords" content="TYPO3, TCCE, exam, quiz, backend, editor, content management, CMS, unofficial, fan project">
     <meta name="author" content="Unofficial TYPO3 Quiz Fan Project">
     <meta property="og:title" content="TYPO3 v13 Backend Editor Quiz (Unofficial Fan Project)">
@@ -357,7 +357,7 @@
         </div>
 
         <div class="progress-container">
-            <span id="questionCounter">Question 1 of 10</span>
+            <span id="questionCounter">Question 1 of 50</span>
             <div class="progress-bar">
                 <div class="progress-fill" id="progressFill"></div>
             </div>
@@ -367,11 +367,11 @@
         <!-- Start Screen -->
         <div id="startScreen" class="start-screen">
             <h2>Ready to test your TYPO3 Knowledge?</h2>
-            <p>Take a quick quiz of 10 random questions to sharpen your skills. A great way to prepare for the TCCE exam, one step at a time!</p>
+            <p>Take a comprehensive quiz of 50 random questions to sharpen your skills. A great way to prepare for the TCCE exam, one step at a time!</p>
             <div style="background: #fff3cd; border: 1px solid #f39c12; border-radius: 6px; padding: 15px; margin: 20px 0; font-size: 14px; color: #856404;">
                 <strong>📝 Important Notice:</strong> This is an unofficial fan project created for educational purposes. Not endorsed by TYPO3 Association.
             </div>
-            <button class="btn btn-primary" onclick="startQuiz()">Start 10 Question Quiz</button>
+            <button class="btn btn-primary" onclick="startQuiz()">Start 50 Question Quiz</button>
         </div>
 
         <!-- Quiz Content -->
@@ -473,7 +473,7 @@
         // Start Quiz
         function startQuiz() {
             shuffleArray(allQuizData);
-            quizData = allQuizData.slice(0, 10);
+            quizData = allQuizData.slice(0, 50);
 
             quizData.forEach(question => {
                 const correctAnswers = question.correct.map(c => question.options[c]);
